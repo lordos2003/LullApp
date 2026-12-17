@@ -52,4 +52,4 @@ Android-приложение **Lull** («Затишье»): переключен
 
 ## Статус окружения
 
-На 2026-12-17: JDK 17, Android SDK, Android Studio и Gradle **отсутствуют** (проверено); сеть для скачивания wrapper не проверялась. Для сборки требуется установка JDK 17 + Android SDK (API 36) или Android Studio; при отсутствии `local.properties` создать его со строкой `sdk.dir=<путь к SDK>`.
+На 2026-12-17 окружение установлено и проверено: JDK 17 (Corretto) — `C:\Android\jdk-17`; Android SDK (API 36, build-tools 35.0.0, platform-tools, cmdline-tools, лицензии) — `C:\Android\Sdk`, `local.properties` создан; локальный Gradle 8.11.1 — `C:\Android\gradle-8.11.1`. Сеть душит одиночные соединения (~60–200 КБ/с на dl.google.com и services.gradle.org): крупные дистрибутивы качать параллельными диапазонными запросами (`curl -r` по сегментам + сверка Content-Length), иначе первый запуск `gradlew.bat` будет качать дистрибутив ~40 минут.
