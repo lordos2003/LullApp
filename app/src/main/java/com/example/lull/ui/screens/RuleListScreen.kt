@@ -66,8 +66,13 @@ fun RuleListScreen(vm: RulesViewModel, onAdd: () -> Unit, onEdit: (Long) -> Unit
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
-                dndGranted.value = ringer.hasDndAccess()
-                writeGranted.value = ringer.canWriteSettings()
+                val dndNow = ringer.hasDndAccess()
+                val writeNow = ringer.canWriteSettings()
+                if (dndNow != dndGranted.value || writeNow != writeGranted.value) {
+                    vm.reapplyIfCovered()
+                }
+                dndGranted.value = dndNow
+                writeGranted.value = writeNow
                 exactGranted.value = exactAlarmsGranted(context)
             }
         }

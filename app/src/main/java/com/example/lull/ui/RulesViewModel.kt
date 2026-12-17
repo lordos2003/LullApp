@@ -6,11 +6,13 @@ import androidx.lifecycle.viewModelScope
 import com.example.lull.LullApp
 import com.example.lull.data.RuleRepository
 import com.example.lull.data.ScheduleRule
+import com.example.lull.domain.isCovered
 import com.example.lull.schedule.ScheduleCoordinator
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.time.ZonedDateTime
 
 class RulesViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -46,6 +48,15 @@ class RulesViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             repository.save(rule.copy(enabled = enabled))
             ScheduleCoordinator(getApplication()).handleAlarm()
+        }
+    }
+
+    fun reapplyIfCovered() {
+        viewModelScope.launch {
+            val rules = repository.getEnabled()
+            if (isCovered(rules, ZonedDateTime.now())) {
+                ScheduleCoordinator(getApplication()).handleAlarm()
+            }
         }
     }
 }
