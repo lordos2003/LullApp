@@ -63,7 +63,7 @@ Gradle wrapper 8.11.1 · AGP 8.9.2 · Kotlin 2.1.0 · KSP 2.1.0-1.0.29 · Compos
 
 ## 8. Манифест и ресурсы
 
-- Разрешения: `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`, `VIBRATE`.
+- Разрешения: `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`, `VIBRATE`, `ACCESS_NOTIFICATION_POLICY` (без последнего приложение не появляется в системном списке «Доступ к режиму „Не беспокоить“» и не может получить DND-доступ).
 - Тема: parent `android:Theme.Material.Light.NoActionBar` (+ `values-night` без Light).
 - Строки локализованы: `values/strings.xml` — английский по умолчанию (`app_name` = "Lull", слоган "Quiet on schedule"), `values-ru/strings.xml` — русский (`app_name` = «Затишье»).
 - Иконка: adaptive (mipmap-anydpi-v26), vector foreground — path материальной иконки `vibration` (scale 2.75, translate 21), фон `#4F46E5`, monochrome.
