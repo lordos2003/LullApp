@@ -9,6 +9,8 @@
     <string name="banner_exact_title">Нужны точные будильники</string>
     <string name="banner_exact_text">Разрешите точные будильники, чтобы переключения происходили точно по времени.</string>
     <string name="allow">Разрешить</string>
+    <string name="banner_write_title">Нужен доступ к системным настройкам</string>
+    <string name="banner_write_text">Разрешите «Изменение системных настроек», чтобы во время затиший телефон вибрировал при входящих звонках.</string>
 
     <string name="empty_hint">Правил пока нет — нажмите +, чтобы добавить первое затишье.</string>
     <string name="intersection_note">Пересекающиеся правила объединяются: телефон в вибрации, пока активно хотя бы одно окно.</string>

@@ -9,6 +9,8 @@
     <string name="banner_exact_title">Exact alarms need permission</string>
     <string name="banner_exact_text">Allow exact alarms so mode switches happen exactly on time.</string>
     <string name="allow">Allow</string>
+    <string name="banner_write_title">System settings access needed</string>
+    <string name="banner_write_text">Allow “Modify system settings” so the phone vibrates on incoming calls during lull windows.</string>
 
     <string name="empty_hint">No rules yet — tap + to add your first lull.</string>
     <string name="intersection_note">Overlapping rules merge into one: the phone stays on vibrate while at least one window is active.</string>

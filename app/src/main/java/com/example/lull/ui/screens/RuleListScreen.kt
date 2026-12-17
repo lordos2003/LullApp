@@ -60,12 +60,14 @@ fun RuleListScreen(vm: RulesViewModel, onAdd: () -> Unit, onEdit: (Long) -> Unit
     val rules by vm.rules.collectAsStateWithLifecycle()
     val ringer = remember { RingerModeController(context) }
     val dndGranted = remember { mutableStateOf(ringer.hasDndAccess()) }
+    val writeGranted = remember { mutableStateOf(ringer.canWriteSettings()) }
     val exactGranted = remember { mutableStateOf(exactAlarmsGranted(context)) }
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 dndGranted.value = ringer.hasDndAccess()
+                writeGranted.value = ringer.canWriteSettings()
                 exactGranted.value = exactAlarmsGranted(context)
             }
         }
@@ -96,6 +98,23 @@ fun RuleListScreen(vm: RulesViewModel, onAdd: () -> Unit, onEdit: (Long) -> Unit
                             context.startActivity(
                                 Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
                                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            )
+                        },
+                    )
+                }
+            }
+            if (!writeGranted.value) {
+                item {
+                    PermissionBanner(
+                        title = stringResource(R.string.banner_write_title),
+                        text = stringResource(R.string.banner_write_text),
+                        action = stringResource(R.string.open_settings),
+                        onAction = {
+                            context.startActivity(
+                                Intent(
+                                    Settings.ACTION_MANAGE_WRITE_SETTINGS,
+                                    Uri.parse("package:${context.packageName}")
+                                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                             )
                         },
                     )

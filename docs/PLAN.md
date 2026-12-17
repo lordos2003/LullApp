@@ -19,6 +19,7 @@
 | Восстановление | Boot → resync(true); TIME_SET / TIMEZONE_CHANGED / MY_PACKAGE_REPLACED → resync(true); init ViewModel → resync(false) (самовосстановление без принудительного переключения). |
 | Точные будильники | `setExactAndAllowWhileIdle` при `SDK < 31 || canScheduleExactAlarms()`, иначе / при `SecurityException` — `setWindow` с окном 10 минут. Нет границы → cancel. |
 | DND | `NotificationManager.isNotificationPolicyAccessGranted`; фильтры DND не трогаем. `apply()` возвращает `ApplyResult { OK, NO_DND_ACCESS, ERROR }`. |
+| Вибрация при звонке | При применении VIBRATE дополнительно выставляется `Settings.System.VIBRATE_WHEN_RINGING = 1` (требуется `WRITE_SETTINGS` — «Изменение системных настроек», баннер в списке); прежнее значение запоминается в SharedPreferences и восстанавливается при NORMAL. Без этой настройки в режиме вибрации звонок идёт без вибрации. |
 | DI | Ручной `AppContainer` в `Application`, без Hilt. |
 | java.time | Доступен с API 26, desugaring не нужен. |
 | Релиз | R8: `isMinifyEnabled = true` + `isShrinkResources = true` (приложение должно быть небольшим по размеру; Compose/Room несут свои R8-правила). |
@@ -57,13 +58,14 @@ Gradle wrapper 8.11.1 · AGP 8.9.2 · Kotlin 2.1.0 · KSP 2.1.0-1.0.29 · Compos
 - NavHost: `"list"` и `"edit/{ruleId}"` (0 = новое правило).
 - Список: TopAppBar, FAB «добавить», баннеры разрешений:
   - DND не выдан → `Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS`;
-  - точные будильники (API 31+) → `Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM` c `Uri.parse("package:...")`; оба интента с `FLAG_ACTIVITY_NEW_TASK`.
+  - изменение системных настроек (`WRITE_SETTINGS`) не выдано → `Settings.ACTION_MANAGE_WRITE_SETTINGS` с `Uri.parse("package:...")`;
+  - точные будильники (API 31+) → `Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM` c `Uri.parse("package:...")`; все интенты с `FLAG_ACTIVITY_NEW_TASK`.
 - Карточки правил: имя, дни, «22:00 – 07:00», Switch, Delete, тап → редактирование. Карточка-пояснение про пересечения.
 - Редактирование: имя, `FlowRow` из FilterChip дней (Пн..Вс), Material3 `TimePicker` в `AlertDialog` (24-часовой формат), Switch, валидация (дни не пустые, start ≠ end), подтверждение удаления, сохранение — IconButton Check в TopAppBar.
 
 ## 8. Манифест и ресурсы
 
-- Разрешения: `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`, `VIBRATE`, `ACCESS_NOTIFICATION_POLICY` (без последнего приложение не появляется в системном списке «Доступ к режиму „Не беспокоить“» и не может получить DND-доступ).
+- Разрешения: `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`, `VIBRATE`, `ACCESS_NOTIFICATION_POLICY` (без последнего приложение не появляется в системном списке «Доступ к режиму „Не беспокоить“» и не может получить DND-доступ), `WRITE_SETTINGS` (для «Вибрация при звонке», выдаётся вручную в «Изменение системных настроек»).
 - Тема: parent `android:Theme.Material.Light.NoActionBar` (+ `values-night` без Light).
 - Строки локализованы: `values/strings.xml` — английский по умолчанию (`app_name` = "Lull", слоган "Quiet on schedule"), `values-ru/strings.xml` — русский (`app_name` = «Затишье»).
 - Иконка: adaptive (mipmap-anydpi-v26), vector foreground — path материальной иконки `vibration` (scale 2.75, translate 21), фон `#4F46E5`, monochrome.

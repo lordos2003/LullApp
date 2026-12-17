@@ -3,14 +3,19 @@ package com.example.lull.ringer
 import android.app.NotificationManager
 import android.content.Context
 import android.media.AudioManager
+import android.provider.Settings
 import com.example.lull.domain.RingerMode
 
 enum class ApplyResult { OK, NO_DND_ACCESS, ERROR }
 
 class RingerModeController(private val context: Context) {
 
+    private val prefs = context.getSharedPreferences("ringer", Context.MODE_PRIVATE)
+
     fun hasDndAccess(): Boolean =
         context.getSystemService(NotificationManager::class.java).isNotificationPolicyAccessGranted
+
+    fun canWriteSettings(): Boolean = Settings.System.canWrite(context)
 
     fun apply(mode: RingerMode): ApplyResult {
         if (!hasDndAccess()) return ApplyResult.NO_DND_ACCESS
@@ -20,9 +25,35 @@ class RingerModeController(private val context: Context) {
                 RingerMode.VIBRATE -> AudioManager.RINGER_MODE_VIBRATE
                 RingerMode.NORMAL -> AudioManager.RINGER_MODE_NORMAL
             }
+            if (canWriteSettings()) applyVibrateWhenRinging(mode)
             ApplyResult.OK
         } catch (e: SecurityException) {
             ApplyResult.ERROR
         }
+    }
+
+    private fun applyVibrateWhenRinging(mode: RingerMode) {
+        val resolver = context.contentResolver
+        when (mode) {
+            RingerMode.VIBRATE -> {
+                if (!prefs.contains(KEY_VIBRATE_WHEN_RINGING_BEFORE)) {
+                    val current = Settings.System.getInt(resolver, Settings.System.VIBRATE_WHEN_RINGING, 1)
+                    prefs.edit().putInt(KEY_VIBRATE_WHEN_RINGING_BEFORE, current).apply()
+                }
+                Settings.System.putInt(resolver, Settings.System.VIBRATE_WHEN_RINGING, 1)
+            }
+
+            RingerMode.NORMAL -> {
+                if (prefs.contains(KEY_VIBRATE_WHEN_RINGING_BEFORE)) {
+                    val previous = prefs.getInt(KEY_VIBRATE_WHEN_RINGING_BEFORE, 1)
+                    Settings.System.putInt(resolver, Settings.System.VIBRATE_WHEN_RINGING, previous)
+                    prefs.edit().remove(KEY_VIBRATE_WHEN_RINGING_BEFORE).apply()
+                }
+            }
+        }
+    }
+
+    companion object {
+        private const val KEY_VIBRATE_WHEN_RINGING_BEFORE = "vibrate_when_ringing_before"
     }
 }
