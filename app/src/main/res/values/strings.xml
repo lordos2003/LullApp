@@ -2,4 +2,34 @@
 <resources>
     <string name="app_name">Lull</string>
     <string name="app_slogan">Quiet on schedule</string>
+
+    <string name="banner_dnd_title">Sound mode changes need access</string>
+    <string name="banner_dnd_text">Grant “Do Not Disturb” access so Lull can switch the sound mode.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="banner_exact_title">Exact alarms need permission</string>
+    <string name="banner_exact_text">Allow exact alarms so mode switches happen exactly on time.</string>
+    <string name="allow">Allow</string>
+
+    <string name="empty_hint">No rules yet — tap + to add your first lull.</string>
+    <string name="intersection_note">Overlapping rules merge into one: the phone stays on vibrate while at least one window is active.</string>
+    <string name="add_rule">Add rule</string>
+    <string name="delete">Delete</string>
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="new_rule">New rule</string>
+    <string name="edit_rule">Edit rule</string>
+
+    <string name="name_label">Name</string>
+    <string name="days_label">Days</string>
+    <string name="vibrate_from">Vibrate from</string>
+    <string name="vibrate_to">Sound back at</string>
+    <string name="enabled_label">Enabled</string>
+    <string name="pick_time">Pick time</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="delete_confirm_title">Delete rule?</string>
+    <string name="delete_confirm_text">Rule “%1$s” will be deleted.</string>
+    <string name="error_empty_days">Select at least one day</string>
+    <string name="error_equal_times">Start and end must differ</string>
 </resources>

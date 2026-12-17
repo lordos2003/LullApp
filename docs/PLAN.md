@@ -47,7 +47,7 @@ Gradle wrapper 8.11.1 · AGP 8.9.2 · Kotlin 2.1.0 · KSP 2.1.0-1.0.29 · Compos
 
 ## 6. Компоненты
 
-- `ScheduleCoordinator.resync(applyCoveredModeNow)` — читает включённые правила, при покрытии и `apply=true` применяет VIBRATE (иначе режим не трогать), ставит следующий будильник или отменяет. `handleAlarm()` — в момент срабатывания применяется `desiredMode` (обе стороны перехода), затем ставится следующий будильник.
+- `ScheduleCoordinator.resync(applyCoveredModeNow)` — читает включённые правила, при покрытии и `apply=true` применяет VIBRATE (иначе режим не трогать), ставит следующий будильник или отменяет. `handleAlarm()` — применяется `desiredMode` (обе стороны перехода), затем ставится следующий будильник. UI-изменения правил (save/delete/toggle в `RulesViewModel`) тоже вызывают `handleAlarm()` — режим сразу приводится к новому расписанию и перепланируется будильник.
 - `AlarmScheduler` — PendingIntent на `AlarmReceiver`, action `ACTION_HANDLE_TRANSITION`, request code 1001.
 - `AlarmReceiver` / `BootReceiver` — `exported="false"`, `goAsync()` + `CoroutineScope(SupervisorJob() + Dispatchers.Default)`, `pendingResult.finish()` в `finally`. Фильтры Boot: `BOOT_COMPLETED`, `TIME_SET`, `TIMEZONE_CHANGED`, `MY_PACKAGE_REPLACED`.
 - `RingerModeController` — `audioManager.ringerMode = RINGER_MODE_VIBRATE / NORMAL` при наличии DND-доступа.

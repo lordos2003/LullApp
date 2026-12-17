@@ -6,7 +6,7 @@
 
 ## Текущее состояние
 
-M3 завершён: домен расписания, контроллер звука, будильники и приёмники готовы, сборка и линт зелёные. Релизный APK с R8 — 677 КБ (приложение маленькое по требованию пользователя). Следующий этап — M4 (UI).
+M4 завершён: UI готов (список, редактирование, баннеры разрешений), сборка и линт зелёные. Остался M5 (финальная верификация и инструкции).
 
 ## Сделано
 
@@ -21,12 +21,12 @@ M3 завершён: домен расписания, контроллер зв�
 - [x] 2026-12-17 — M2: слой данных — доменная `ScheduleRule` + `RuleEntity` (мапперы `toDomain`/`fromDomain`), `RuleDao` (observeAll, getEnabledOnce, getById, upsert, delete), `AppDatabase` (имя `lull`, v1, exportSchema=false), `RuleRepository`, `AppContainer` в `LullApp` (ручной DI). В сборку добавлены KSP 2.1.0-1.0.29 и Room 2.6.1 (совместимы с Kotlin 2.1.0). `assembleDebug` — BUILD SUCCESSFUL.
 - [x] 2026-12-17 — M3: домен и планирование — `SchedulingLogic` (`RuleWindow`, окна через полночь, `isCovered` по якорям сегодня/вчера, `nextBoundary` по якорям -1..8, `desiredMode`, `RingerMode`), `RingerModeController` (`ApplyResult`), `AlarmScheduler` (exact → fallback `setWindow` 10 мин, request code 1001), `AlarmReceiver`/`BootReceiver` (`goAsync()`, `exported="false"`, фильтры BOOT/TIME/TIMEZONE/MY_PACKAGE_REPLACED), `ScheduleCoordinator` (`resync`/`handleAlarm`), приёмники в манифесте. Поправка к плану: якорь -1 в `nextBoundary` — конец активного ночного окна, начавшегося вчера (PLAN §5 синхронизирован).
 - [x] 2026-12-17 — малый размер APK (требование пользователя): `material-icons-extended` исключён (PLAN §3), релиз с R8 `minify + shrinkResources` (PLAN §2). `assembleRelease` — SUCCESSFUL, release APK 677 КБ.
+- [x] 2026-12-17 — M4: UI — NavHost `list` / `edit/{ruleId}`; список: TopAppBar, FAB, баннеры разрешений (DND и точные будильники на API 31+, обновляются на ON_RESUME), карточки правил (имя, дни, «22:00 – 07:00», Switch, Delete, тап → редактирование), карточка-пояснение про объединение пересечений; редактирование: имя, `FlowRow` из FilterChip (имена дней — из `java.time`, локале-зависимые), Material3 `TimePicker` в `AlertDialog` (24 ч), Switch, валидация (дни не пустые, start ≠ end), подтверждение удаления, сохранение — Check в TopAppBar. `RulesViewModel`: `observeAll` → StateFlow, `resync(false)` при инициализации, после save/delete/toggle — `handleAlarm()` (PLAN §6 синхронизирован). Строки EN/RU синхронны. Новые зависимости: navigation-compose, lifecycle-viewmodel-compose, lifecycle-runtime-compose. `assembleDebug` + `lintDebug` — SUCCESSFUL.
 
 ## Следующие шаги
 
 - [ ] Бренд: вручную проверить занятость — домены `lull.app`, `lull.io`, `getlull.app`, `lullapp.com`; соцсети `@lull.app`, `@getlull`; имя "Lull" в Google Play/RuStore; товарный знак (классы 9/42 — WIPO Global Brand DB / Роспатент; учесть дистанцию до матрасного бренда Lull).
-- [ ] M4: UI (список, редактирование, баннеры разрешений).
-- [ ] M5: сборка `assembleDebug` + `lintDebug`, обновление README, инструкции пользователю.
+- [ ] M5: финальная верификация `assembleDebug` + `lintDebug` + `assembleRelease`, обновление README, инструкции пользователю.
 
 ## Блокеры
 
