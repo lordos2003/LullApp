@@ -6,7 +6,7 @@
 
 ## Текущее состояние
 
-M1 завершён: скелет проекта собирается, `assembleDebug` и `lintDebug` зелёные. Следующий этап — M2 (слой данных Room).
+M2 завершён: слой данных Room (entity, DAO, БД, репозиторий, AppContainer), KSP-кодогенерация работает, `assembleDebug` зелёный. Следующий этап — M3 (домен и планирование).
 
 ## Сделано
 
@@ -18,6 +18,7 @@ M1 завершён: скелет проекта собирается, `assemble
 - [x] 2026-12-17 — инициализирован git, подключён удалённый репозиторий `https://github.com/lordos2003/LullApp` (ветка `main`), первый пуш. Зафиксировано правило: **GitHub — источник истины**, каждую сессию заканчивать коммитом и пушем (`AGENTS.md`).
 - [x] 2026-12-17 — окружение установлено: JDK 17 (Corretto) → `C:\Android\jdk-17`; Android SDK (platforms;android-36, build-tools;35.0.0, platform-tools, cmdline-tools, лицензии) → `C:\Android\Sdk`; Gradle 8.11.1 → `C:\Android\gradle-8.11.1`; `local.properties` создан. Сеть душит одиночные соединения (~60–200 КБ/с на dl.google.com и services.gradle.org) — дистрибутивы скачаны параллельными диапазонными запросами (10 соединений).
 - [x] 2026-12-17 — M1: скелет проекта — Gradle-файлы, version catalog, wrapper, манифест, ресурсы (строки EN/RU, темы, adaptive-иконка `vibration`), `LullApp`, `MainActivity` (плейсхолдер), тема Compose. `assembleDebug` — BUILD SUCCESSFUL (APK собран); `lintDebug` — SUCCESSFUL, ошибок нет, предупреждения некритичные (устаревшие версии зависимостей — так задумано планом; UnusedResources `app_slogan` — пригодится в UI; ObsoleteSdkInt — корректен при minSdk 26).
+- [x] 2026-12-17 — M2: слой данных — доменная `ScheduleRule` + `RuleEntity` (мапперы `toDomain`/`fromDomain`), `RuleDao` (observeAll, getEnabledOnce, getById, upsert, delete), `AppDatabase` (имя `lull`, v1, exportSchema=false), `RuleRepository`, `AppContainer` в `LullApp` (ручной DI). В сборку добавлены KSP 2.1.0-1.0.29 и Room 2.6.1 (совместимы с Kotlin 2.1.0). `assembleDebug` — BUILD SUCCESSFUL.
 
 ## Следующие шаги
 
