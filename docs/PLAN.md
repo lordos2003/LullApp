@@ -21,12 +21,12 @@
 | DND | `NotificationManager.isNotificationPolicyAccessGranted`; фильтры DND не трогаем. `apply()` возвращает `ApplyResult { OK, NO_DND_ACCESS, ERROR }`. |
 | DI | Ручной `AppContainer` в `Application`, без Hilt. |
 | java.time | Доступен с API 26, desugaring не нужен. |
-| Релиз | `isMinifyEnabled = false` для безопасности. |
+| Релиз | R8: `isMinifyEnabled = true` + `isShrinkResources = true` (приложение должно быть небольшим по размеру; Compose/Room несут свои R8-правила). |
 | Название | «Затишье» (RU-рынок) / **Lull** (международное; «a lull» — затишье, пауза покоя). Слоган: «Тишина по расписанию» / "Quiet on schedule". Окна правил — «затишья» / "Lulls". Техническое имя проекта Lull, пакет-заглушка `com.example.lull` (заменить на доменный перед публикацией). |
 
 ## 3. Версии
 
-Gradle wrapper 8.11.1 · AGP 8.9.2 · Kotlin 2.1.0 · KSP 2.1.0-1.0.29 · Compose BOM 2025.01.00 · activity-compose 1.9.3 · lifecycle 2.8.7 · navigation-compose 2.8.5 · Room 2.6.1 · core-ktx 1.15.0 · material-icons-extended из BOM.
+Gradle wrapper 8.11.1 · AGP 8.9.2 · Kotlin 2.1.0 · KSP 2.1.0-1.0.29 · Compose BOM 2025.01.00 · activity-compose 1.9.3 · lifecycle 2.8.7 · navigation-compose 2.8.5 · Room 2.6.1 · core-ktx 1.15.0. Иконки — только `material-icons-core` (транзитивно с material3); `material-icons-extended` НЕ подключать — приложение должно быть небольшим по размеру.
 
 Все версии — через `gradle/libs.versions.toml`. JDK 17: `kotlin { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }`; при ошибке — fallback `kotlinOptions { jvmTarget = "17" }`.
 
@@ -41,13 +41,13 @@ Gradle wrapper 8.11.1 · AGP 8.9.2 · Kotlin 2.1.0 · KSP 2.1.0-1.0.29 · Compos
 
 - `windowForAnchor(rule, anchor: LocalDate, zone)` — окно правила для даты-якоря (учёт перехода через полночь).
 - `isCovered(rules, t: ZonedDateTime)` — якоря `t.date` и `t.date.minusDays(1)` (для ночных окон).
-- `nextBoundary(rules, from)` — перебор якорей offset 0..8 дней, минимум по границам `> from`.
+- `nextBoundary(rules, from)` — перебор якорей offset -1..8 дней (якорь -1 нужен для конца активного ночного окна, начавшегося вчера), минимум по границам `> from`.
 - `desiredMode(rules, now)` — `VIBRATE`, если покрыто, иначе `NORMAL`.
 - `RingerMode` enum: `VIBRATE`, `NORMAL`.
 
 ## 6. Компоненты
 
-- `ScheduleCoordinator.resync(context, applyCoveredModeNow)` — читает включённые правила, при покрытии и `apply=true` применяет VIBRATE (иначе режим не трогать), ставит следующий будильник или отменяет.
+- `ScheduleCoordinator.resync(applyCoveredModeNow)` — читает включённые правила, при покрытии и `apply=true` применяет VIBRATE (иначе режим не трогать), ставит следующий будильник или отменяет. `handleAlarm()` — в момент срабатывания применяется `desiredMode` (обе стороны перехода), затем ставится следующий будильник.
 - `AlarmScheduler` — PendingIntent на `AlarmReceiver`, action `ACTION_HANDLE_TRANSITION`, request code 1001.
 - `AlarmReceiver` / `BootReceiver` — `exported="false"`, `goAsync()` + `CoroutineScope(SupervisorJob() + Dispatchers.Default)`, `pendingResult.finish()` в `finally`. Фильтры Boot: `BOOT_COMPLETED`, `TIME_SET`, `TIMEZONE_CHANGED`, `MY_PACKAGE_REPLACED`.
 - `RingerModeController` — `audioManager.ringerMode = RINGER_MODE_VIBRATE / NORMAL` при наличии DND-доступа.

@@ -6,7 +6,7 @@
 
 ## Текущее состояние
 
-M2 завершён: слой данных Room (entity, DAO, БД, репозиторий, AppContainer), KSP-кодогенерация работает, `assembleDebug` зелёный. Следующий этап — M3 (домен и планирование).
+M3 завершён: домен расписания, контроллер звука, будильники и приёмники готовы, сборка и линт зелёные. Релизный APK с R8 — 677 КБ (приложение маленькое по требованию пользователя). Следующий этап — M4 (UI).
 
 ## Сделано
 
@@ -19,12 +19,12 @@ M2 завершён: слой данных Room (entity, DAO, БД, репози
 - [x] 2026-12-17 — окружение установлено: JDK 17 (Corretto) → `C:\Android\jdk-17`; Android SDK (platforms;android-36, build-tools;35.0.0, platform-tools, cmdline-tools, лицензии) → `C:\Android\Sdk`; Gradle 8.11.1 → `C:\Android\gradle-8.11.1`; `local.properties` создан. Сеть душит одиночные соединения (~60–200 КБ/с на dl.google.com и services.gradle.org) — дистрибутивы скачаны параллельными диапазонными запросами (10 соединений).
 - [x] 2026-12-17 — M1: скелет проекта — Gradle-файлы, version catalog, wrapper, манифест, ресурсы (строки EN/RU, темы, adaptive-иконка `vibration`), `LullApp`, `MainActivity` (плейсхолдер), тема Compose. `assembleDebug` — BUILD SUCCESSFUL (APK собран); `lintDebug` — SUCCESSFUL, ошибок нет, предупреждения некритичные (устаревшие версии зависимостей — так задумано планом; UnusedResources `app_slogan` — пригодится в UI; ObsoleteSdkInt — корректен при minSdk 26).
 - [x] 2026-12-17 — M2: слой данных — доменная `ScheduleRule` + `RuleEntity` (мапперы `toDomain`/`fromDomain`), `RuleDao` (observeAll, getEnabledOnce, getById, upsert, delete), `AppDatabase` (имя `lull`, v1, exportSchema=false), `RuleRepository`, `AppContainer` в `LullApp` (ручной DI). В сборку добавлены KSP 2.1.0-1.0.29 и Room 2.6.1 (совместимы с Kotlin 2.1.0). `assembleDebug` — BUILD SUCCESSFUL.
+- [x] 2026-12-17 — M3: домен и планирование — `SchedulingLogic` (`RuleWindow`, окна через полночь, `isCovered` по якорям сегодня/вчера, `nextBoundary` по якорям -1..8, `desiredMode`, `RingerMode`), `RingerModeController` (`ApplyResult`), `AlarmScheduler` (exact → fallback `setWindow` 10 мин, request code 1001), `AlarmReceiver`/`BootReceiver` (`goAsync()`, `exported="false"`, фильтры BOOT/TIME/TIMEZONE/MY_PACKAGE_REPLACED), `ScheduleCoordinator` (`resync`/`handleAlarm`), приёмники в манифесте. Поправка к плану: якорь -1 в `nextBoundary` — конец активного ночного окна, начавшегося вчера (PLAN §5 синхронизирован).
+- [x] 2026-12-17 — малый размер APK (требование пользователя): `material-icons-extended` исключён (PLAN §3), релиз с R8 `minify + shrinkResources` (PLAN §2). `assembleRelease` — SUCCESSFUL, release APK 677 КБ.
 
 ## Следующие шаги
 
 - [ ] Бренд: вручную проверить занятость — домены `lull.app`, `lull.io`, `getlull.app`, `lullapp.com`; соцсети `@lull.app`, `@getlull`; имя "Lull" в Google Play/RuStore; товарный знак (классы 9/42 — WIPO Global Brand DB / Роспатент; учесть дистанцию до матрасного бренда Lull).
-- [ ] M2: слой данных (Room).
-- [ ] M3: домен и планирование (SchedulingLogic, AlarmScheduler, приёмники, ScheduleCoordinator).
 - [ ] M4: UI (список, редактирование, баннеры разрешений).
 - [ ] M5: сборка `assembleDebug` + `lintDebug`, обновление README, инструкции пользователю.
 
